@@ -118,7 +118,7 @@ public class SentencePropBankArgumentPanel extends SentencePropBankPanel {
         for (Frameset frameset : currentFrameSets){
             DefaultMutableTreeNode frameNode = new DefaultMutableTreeNode(frameset.getId());
             ((DefaultMutableTreeNode) treeModel.getRoot()).add(frameNode);
-            DefaultMutableTreeNode predicateNode = new DefaultMutableTreeNode(new FramesetArgument("PREDICATE", "", ""));
+            DefaultMutableTreeNode predicateNode = new DefaultMutableTreeNode(new FramesetArgument("PREDICATE", "", "", ""));
             frameNode.add(predicateNode);
             if (argumentList != null && argumentList.containsPredicateWithId(frameset.getId())){
                 selectedNodes.add(predicateNode);
@@ -149,16 +149,16 @@ public class SentencePropBankArgumentPanel extends SentencePropBankPanel {
                 }
             }
             if (!argTmp){
-                frameNode.add(new DefaultMutableTreeNode(new FramesetArgument("ARGMTMP", "", "")));
+                frameNode.add(new DefaultMutableTreeNode(new FramesetArgument("ARGMTMP", "", "", "")));
             }
             if (!argLoc){
-                frameNode.add(new DefaultMutableTreeNode(new FramesetArgument("ARGMLOC", "", "")));
+                frameNode.add(new DefaultMutableTreeNode(new FramesetArgument("ARGMLOC", "", "", "")));
             }
             if (!argDis){
-                frameNode.add(new DefaultMutableTreeNode(new FramesetArgument("ARGMDIS", "", "")));
+                frameNode.add(new DefaultMutableTreeNode(new FramesetArgument("ARGMDIS", "", "", "")));
             }
             if (!argMnr){
-                frameNode.add(new DefaultMutableTreeNode(new FramesetArgument("ARGMMNR", "", "")));
+                frameNode.add(new DefaultMutableTreeNode(new FramesetArgument("ARGMMNR", "", "", "")));
             }
         }
         treeModel.reload();

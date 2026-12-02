@@ -106,7 +106,7 @@ public class SentenceFrameNetElementPanel extends SentenceFrameNetPanel {
         for (DisplayedFrame frame : currentFrames){
             DefaultMutableTreeNode frameNode = new DefaultMutableTreeNode(frame);
             ((DefaultMutableTreeNode) treeModel.getRoot()).add(frameNode);
-            DefaultMutableTreeNode predicateNode = new DefaultMutableTreeNode(new FramesetArgument("PREDICATE", "NONE", ""));
+            DefaultMutableTreeNode predicateNode = new DefaultMutableTreeNode(new FramesetArgument("PREDICATE", "NONE", "", ""));
             frameNode.add(predicateNode);
             if (frameElementList != null && frameElementList.containsPredicateWithId(frame.getLexicalUnit())){
                 selectedNodes.add(predicateNode);
@@ -114,6 +114,8 @@ public class SentenceFrameNetElementPanel extends SentenceFrameNetPanel {
             for (int i = 0; i < frame.getFrame().frameElementSize(); i++){
                 String frameElement = frame.getFrame().getFrameElement(i);
                 DefaultMutableTreeNode frameElementNode = new DefaultMutableTreeNode(frameElement);
+                DefaultMutableTreeNode frameElementDefinitionNode = new DefaultMutableTreeNode(frame.getFrame().getFrameElementDefinition(i));
+                frameElementNode.add(frameElementDefinitionNode);
                 frameNode.add(frameElementNode);
                 if (frameElementList != null && frameElementList.containsFrameElement(frameElement, frame.getFrame().getName(), frame.getLexicalUnit())){
                     selectedNodes.add(frameElementNode);
@@ -138,7 +140,7 @@ public class SentenceFrameNetElementPanel extends SentenceFrameNetPanel {
         if (selectedWordIndex != -1){
             populateLeaf(sentence, selectedWordIndex);
             pane.getVerticalScrollBar().setValue(0);
-            pane.setBounds(((AnnotatedWord)sentence.getWord(selectedWordIndex)).getArea().getX(), ((AnnotatedWord)sentence.getWord(selectedWordIndex)).getArea().getY() + 20, 240, 200);
+            pane.setBounds(((AnnotatedWord)sentence.getWord(selectedWordIndex)).getArea().getX(), ((AnnotatedWord)sentence.getWord(selectedWordIndex)).getArea().getY() + 20, 360, 200);
             clickedWord = ((AnnotatedWord)sentence.getWord(selectedWordIndex));
             selectedWordIndex = -1;
             selfSelected = false;
